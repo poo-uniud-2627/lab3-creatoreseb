@@ -4,6 +4,8 @@ package griglia;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Iterator;
+
 
 /**
  * Una griglia di righe × colonne caselle, per qualunque tipo di valore T. Ogni casella è vuota o
@@ -12,13 +14,31 @@ import java.util.List;
  * IL PEZZO MANCANTE: i campi e i corpi dei metodi segnati «scrivete qui». I contratti sono nei commenti.
  * Non cambiate le intestazioni dei metodi (nome, parametri, tipo restituito) né quella della classe.
  */
-public class Griglia<T> {
+public class Griglia<T> implements Iterable<T>{
     // scrivete qui i campi che vi servono
     private final List<List<T>> griglia;
+
+
+    // creazione dell'iteratore: scorre gli elementi della struttura dati
+    
+    @Override
+    public Iterator<T> iterator() {
+        List<T> piene = new ArrayList<>();  // caselle piene in una lista nuova
+        for (int r = 0; r < getRighe(); r++) {
+            for (int c = 0; c < getColonne(); c++) { // svolgo riga per riga
+                T valore = get(r, c);
+                if (valore != null) { //
+                    piene.add(valore);
+                }
+            }
+        }
+    return piene.iterator();  // restituisco l'iterator della lista
+    }
 
     /**
      * Una griglia con tutte le caselle vuote. Se righe < 1 o colonne < 1 lancia IllegalArgumentException.
      */
+
     public Griglia(int righe, int colonne) {
         // controllo che non siano < 1
         if (righe < 1 || colonne < 1) throw new IllegalArgumentException("righe e colonne devono essere maggiori di 1.\nrighe: " + righe + "\ncolonne: " + colonne);
